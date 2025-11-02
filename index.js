@@ -33,8 +33,8 @@ try {
   cors({
     origin: [
       "http://localhost:5173",  
-      "http://localhost:5174"        // for local development
-      // "https://swapy-three.vercel.app", 
+      "http://localhost:5174" ,       
+      "https://coding-night-task-frontend.vercel.app/" 
     ],
     credentials: true, // allow cookies, authorization headers
   })
