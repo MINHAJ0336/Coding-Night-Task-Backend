@@ -4,8 +4,8 @@ import { ObjectId } from 'mongodb';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
-const myDB = client.db("olxClone");
-const Users = myDB.collection("users");
+const myDB = client.db("HMS");
+const Users = myDB.collection("Patients Record");
 
 import nodemailer from 'nodemailer'
 import otpGenerator from "otp-generator";
@@ -314,12 +314,6 @@ res.status(404).json({
     });
 }
 const hashedPassword = await bcrypt.hashSync(password)
-// if (verify.expiresAt < Date.now()) {
-//             return res.status(400).json({
-//                 status: 0,
-//                 message: "Link has expired. Please request again."
-//             });
-//         }
 await Users.updateOne(
       { email: email, otp:otp },
       { $set: { password:hashedPassword } }
@@ -331,37 +325,6 @@ res.status(200).send({
 })
 
 }
-  //         let decoded = jwt.verify(token, process.env.SECRET, (err, decoded)=>{
-  //             if (err) {
-  //   if (err.name === "TokenExpiredError") {
-  //     console.log("Token expired");
-  //     return res.status(401).send({
-  //       status:0,
-  //       message:"Token expired"
-  //     })
-  //   } else {
-  //     console.log("Invalid token");
-  //           return res.status(401).send({
-  //       status:0,
-  //       message:"Invalid token"
-  //     })
-  //   }
-  // } else {
-  //   console.log("Valid token:", decoded);
-  // }
-  //         });
-          
-  //           if(decoded){
-  //               res.clearCookie('token',{
-  //                   httpOnly: true,
-  //                   secure: true
-  //               })
-  //               return res.status(200).send({
-  //               status: 1,
-  //               message: "logout successfully"
-  //           })
-  //           }
-
 export const authMe=async (req, res)=>{
    try{
         const token = req.cookies?.token

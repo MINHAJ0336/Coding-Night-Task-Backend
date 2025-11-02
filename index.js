@@ -1,5 +1,5 @@
 import AuthRoutes from './routers/user/authRouter.js'
-import productRoutes from './routers/user/productRouter.js'
+import healthRoutes from './routers/user/MedicalRecordRouter.js'
 import userRoutes from './routers/user/userRouter.js'
 import AdminRoutes from './routers/admin/adminRouter.js'
 import express from 'express'
@@ -23,15 +23,18 @@ try {
   }
   
   const app = express();
-  const port = process.env.PORT ||3000
+
+  const port = process.env.PORT ||5000
   const expiresAt = Date.now() + 5 * 60 * 1000;
-  console.log(expiresAt);
+  console.log(process.env.SECRET);
+
   
   app.use(
   cors({
     origin: [
-      "http://localhost:5173",          // for local development
-      "https://swapy-three.vercel.app", // for deployed frontend
+      "http://localhost:5173",  
+      "http://localhost:5174"        // for local development
+      // "https://swapy-three.vercel.app", 
     ],
     credentials: true, // allow cookies, authorization headers
   })
@@ -42,7 +45,7 @@ try {
 
   
   app.use(AuthRoutes);
-  app.use(productRoutes);
+  app.use(healthRoutes);
   console.log(process.env.SECRET);
   
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
@@ -55,6 +58,6 @@ app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
   
   
   app.listen(port, () => {
-    console.log("Server running at http://localhost:3000");
+    console.log("Server running at http://localhost:5000");
   });
   
